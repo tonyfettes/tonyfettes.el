@@ -163,14 +163,14 @@
   ;; Do not confirm before evaluation
   (setq org-confirm-babel-evaluate nil)
   ;; Do not evaluate code blocks when exporting.
-  (setq org-export-babel-evaluate nil)
+  (setq org-export-use-babel nil)
   ;; Display images after evaluating code blocks
   (add-hook 'org-babel-after-execute-hook 'org-display-inline-images)
 
   ;; Render checkbox when export to HTML
   (setq org-html-checkbox-type 'html)
   ;; Do not export postamble
-  (setq org-export-html-postamble nil)
+  (setq org-html-postamble nil)
 
   (define-advice org-html-paragraph
       (:around (f paragraph contents info) org-html-paragraph-advice)
