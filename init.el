@@ -28,6 +28,15 @@
 (when (eq system-type 'gnu/linux)
   (menu-bar-mode -1))
 
+;; Windows specific font settings
+(when (eq system-type 'windows-nt)
+  (let ((family "Sarasa Mono SC"))
+    (set-face-attribute 'default nil :family family)
+    (set-face-attribute 'fixed-pitch nil :family family)
+    (set-face-attribute 'variable-pitch nil :family family)
+    (set-fontset-font t 'han (font-spec :family family))
+    (set-fontset-font t 'cjk-misc (font-spec :family family))))
+
 ;; Disable beep
 (setq visible-bell t)
 (setq ring-bell-function 'ignore)
