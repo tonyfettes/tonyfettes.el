@@ -124,6 +124,38 @@
 
 (use-package project)
 
+;; Personal data directories
+(defvar my/data-directory
+  (file-name-as-directory
+   (expand-file-name
+    "emacs"
+    (if (eq system-type 'windows-nt)
+        (expand-file-name "Documents" (getenv "USERPROFILE"))
+      "~/Documents")))
+  "Root directory for personal data.")
+
+(defvar my/org-directory
+  (expand-file-name "org" my/data-directory)
+  "Directory for Org files and agenda.")
+
+(defvar my/org-roam-directory
+  (expand-file-name "org-roam" my/data-directory)
+  "Directory for Org-roam notes.")
+
+(defvar my/bibliography-file
+  (expand-file-name "references.bib" my/data-directory)
+  "Bibliography database for Citar.")
+
+(defvar my/calendar-file
+  (expand-file-name "org.ics" my/data-directory)
+  "Combined iCalendar export file.")
+
+;; Ensure the directories exist before Org, Org-roam, or Citar use them.
+(dolist (dir (list my/data-directory
+                   my/org-directory
+                   my/org-roam-directory))
+  (make-directory dir t))
+
 ;; Org mode
 (use-package org
   :config
@@ -133,10 +165,10 @@
   (setq org-startup-with-inline-images t)
   ;; Set default width of image to be 400
   (setq org-image-actual-width 400)
-  (setq org-directory "~/workspace/")
+  (setq org-directory my/org-directory)
 
   ;; Org-agenda settings
-  (setq org-agenda-files '("~/workspace/"))
+  (setq org-agenda-files (list my/org-directory))
   ;; Don't show overdue items
   (setq org-scheduled-past-days 0)
   (setq org-agenda-skip-scheduled-if-deadline-is-shown 'repeated-after-deadline)
@@ -148,7 +180,7 @@
   ;; Start the agenda views from today
   (setq org-agenda-start-on-weekday nil)
   ;; Set path for exported combined iCalendar file
-  (setq org-icalendar-combined-agenda-file "~/personal/calendars/org.ics")
+  (setq org-icalendar-combined-agenda-file my/calendar-file)
   ;; Include breadcrumbs in the org-agenda view
   (setq org-agenda-prefix-format
         '((agenda . " %i %-12:c%?-12t% s %b")
@@ -187,7 +219,7 @@ unwanted space when exporting org-mode to html."
 ;; Org-roam
 (use-package org-roam
   :custom
-  (org-roam-directory (file-truename "~/documents/org/"))
+  (org-roam-directory (file-truename my/org-roam-directory))
   :bind (("C-c n l" . org-roam-buffer-toggle)
          ("C-c n f" . org-roam-node-find)
          ("C-c n g" . org-roam-graph)
@@ -203,7 +235,7 @@ unwanted space when exporting org-mode to html."
 ;; Bibliographyic references
 (use-package citar
   :custom
-  (citar-bibliography '("~/documents/references.bib"))
+  (citar-bibliography (list my/bibliography-file))
   :hook
   (LaTeX-mode . citar-capf-setup)
   (org-mode . citar-capf-setup))
