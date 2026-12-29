@@ -16,12 +16,12 @@
    '(auctex cape cdlatex citar-embark company-coq consult-tramp copilot
             corfu delight diff-hl direnv dirvish dune eldoc-box
             embark-consult exec-path-from-shell forge
-            gnuplot gptel image-roll indent-guide marginalia
-            moonbit-ts-mode multi-vterm multiple-cursors nhexl-mode
+            ghostel gnuplot gptel image-roll indent-guide marginalia
+            moonbit-ts-mode multiple-cursors nhexl-mode
             ob-sagemath opam-switch-mode orderless org-contrib
             org-present org-roam pdf-tools proof-general pyenv
             reason-mode restart-emacs rust-mode tablist tuareg
-            vc-use-package vertico vterm vundo which-key zig-mode))
+            vc-use-package vertico vundo which-key zig-mode))
  '(package-vc-selected-packages
    '((copilot :url "https://github.com/copilot-emacs/copilot.el" :branch
               "main")

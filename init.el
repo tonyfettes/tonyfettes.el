@@ -613,9 +613,8 @@ unwanted space when exporting org-mode to html."
   :config
   (direnv-mode))
 
-(use-package vterm)
-
-(use-package multi-vterm)
+;; Terminal
+(use-package ghostel)
 
 (use-package copilot
   :vc (:url "https://github.com/copilot-emacs/copilot.el"
