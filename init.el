@@ -60,9 +60,6 @@
 ;; Add "lisp" to load-path
 (add-to-list 'load-path (locate-user-emacs-file "lisp"))
 
-;; Set authenticaion source
-(setq auth-sources `(,(locate-user-emacs-file "auth-info")))
-
 ;; Don't show scroll bar
 (scroll-bar-mode 0)
 
@@ -106,11 +103,11 @@
 (require 'use-package-ensure)
 (setq use-package-always-ensure t)
 
-;; Automatically load environment variables from shell when in daemon mode.
+;; Automatically load environment variables from the shell on Unix-like systems.
 (use-package exec-path-from-shell
-  :init
-  (when (daemonp)
-    (exec-path-from-shell-initialize)))
+  :if (memq system-type '(darwin gnu/linux))
+  :config
+  (exec-path-from-shell-initialize))
 
 ;; Quick commands to restart Emacs.
 (use-package restart-emacs)
@@ -192,8 +189,8 @@
   (org-babel-do-load-languages
    'org-babel-load-languages
    '((gnuplot . t)))
-  ;; Do not confirm before evaluation
-  (setq org-confirm-babel-evaluate nil)
+  ;; Confirm before evaluating code blocks
+  (setq org-confirm-babel-evaluate t)
   ;; Do not evaluate code blocks when exporting.
   (setq org-export-use-babel nil)
   ;; Display images after evaluating code blocks
@@ -303,26 +300,9 @@ unwanted space when exporting org-mode to html."
   :config
   (setq magit-section-visibility-indicator '("…" . t)))
 
-;; GitHub/GitLab intergration
+;; GitHub/GitLab integration
 (use-package forge
-  :after magit
-  :config
-  ;; Define class for HTTP gitlab repository.
-  (defclass forge-gitlab-http-repository (forge-gitlab-repository)
-    ((issues-url-format         :initform "http://%h/%o/%n/issues")
-     (issue-url-format          :initform "http://%h/%o/%n/issues/%i")
-     (issue-post-url-format     :initform "http://%h/%o/%n/issues/%i#note_%I")
-     (pullreqs-url-format       :initform "http://%h/%o/%n/merge_requests")
-     (pullreq-url-format        :initform "http://%h/%o/%n/merge_requests/%i")
-     (pullreq-post-url-format   :initform "http://%h/%o/%n/merge_requests/%i#note_%I")
-     (commit-url-format         :initform "http://%h/%o/%n/commit/%r")
-     (branch-url-format         :initform "http://%h/%o/%n/commits/%r")
-     (remote-url-format         :initform "http://%h/%o/%n")
-     (create-issue-url-format   :initform "http://%h/%o/%n/issues/new")
-     (create-pullreq-url-format :initform "http://%h/%o/%n/merge_requests/new")
-     (pullreq-refspec :initform "+refs/merge-requests/*/head:refs/pullreqs/*")))
-
-  (add-to-list 'ghub-insecure-hosts "192.168.86.1/api/v4"))
+  :after magit)
 
 ;; Diff highlight
 (use-package diff-hl
@@ -618,6 +598,11 @@ unwanted space when exporting org-mode to html."
   :hook (LaTeX-mode . copilot-mode)
   :bind (:map copilot-completion-map
               ("C-c e" . copilot-accept-completion)))
+
+;; Load machine-local configuration when present.
+(let ((local-file (locate-user-emacs-file "local.el")))
+  (when (file-exists-p local-file)
+    (load local-file nil 'nomessage)))
 
 (server-start)
 

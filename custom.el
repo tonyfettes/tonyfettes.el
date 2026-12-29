@@ -13,24 +13,19 @@
    '("ee0785c299c1d228ed30cf278aab82cf1fa05a2dc122e425044e758203f097d2"
      default))
  '(package-selected-packages
-   '(auctex cape cdlatex citar-embark company-coq consult-tramp copilot
-            corfu delight diff-hl direnv dirvish dune eldoc-box
-            embark-consult exec-path-from-shell forge
-            ghostel gnuplot gptel image-roll indent-guide marginalia
-            moonbit-ts-mode multiple-cursors nhexl-mode
+   '(auctex cape cdlatex citar citar-embark company-coq consult
+            copilot corfu delight diff-hl direnv dirvish dune eldoc-box
+            embark embark-consult exec-path-from-shell flycheck forge
+            ghostel gnuplot image-roll indent-guide magit marginalia
+            markdown-mode moonbit-ts-mode multiple-cursors nhexl-mode
             ob-sagemath opam-switch-mode orderless org-contrib
-            org-present org-roam pdf-tools proof-general pyenv
-            reason-mode restart-emacs rust-mode tablist tuareg
-            vc-use-package vertico vundo which-key zig-mode))
+            org-present org-roam pdf-tools proof-general reason-mode
+            restart-emacs rust-mode sage-shell-mode tablist tuareg
+            vertico which-key zig-mode))
  '(package-vc-selected-packages
    '((copilot :url "https://github.com/copilot-emacs/copilot.el" :branch
               "main")
-     (consult-tramp :url "https://github.com/Ladicle/consult-tramp")
-     (image-roll :url "https://github.com/dalanicolai/image-roll.el")))
- '(safe-local-variable-directories
-   '("/home/tonyfettes/projects/hazelnut-stepper-data/"
-     "/home/tonyfettes/projects/plfa/"))
- '(warning-minimum-level :emergency))
+     (image-roll :url "https://github.com/dalanicolai/image-roll.el"))))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.

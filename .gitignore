@@ -6,6 +6,7 @@
 /eshell/
 /forge-*.sqlite
 /history
+/local.el
 /org-clock-save.el
 /org-roam.db
 /projects
