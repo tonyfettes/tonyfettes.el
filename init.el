@@ -554,16 +554,25 @@ unwanted space when exporting org-mode to html."
   :config
   (setq css-indent-offset 2))
 
-(load-file (let ((coding-system-for-read 'utf-8))
-             (shell-command-to-string "agda-mode locate")))
-
-;;; auto-load agda-mode for .agda and .lagda.md
+;; Open PDF files with pdf-view-mode
 (setq auto-mode-alist
       (append
-       '(("\\.agda\\'" . agda2-mode)
-         ("\\.lagda.md\\'" . agda2-mode)
-         ("\\.pdf\\'" . pdf-view-mode))
+       '(("\\.pdf\\'" . pdf-view-mode))
        auto-mode-alist))
+
+;; Agda is optional; load its mode only when the executable is available.
+(when (executable-find "agda")
+  (let* ((coding-system-for-read 'utf-8)
+         (file (string-trim
+                (shell-command-to-string "agda --emacs-mode locate"))))
+    (when (file-readable-p file)
+      (load-file file)
+      ;; Auto-load agda-mode for .agda and .lagda.md
+      (setq auto-mode-alist
+            (append
+             '(("\\.agda\\'" . agda2-mode)
+               ("\\.lagda.md\\'" . agda2-mode))
+             auto-mode-alist)))))
 
 (use-package direnv
   :config
