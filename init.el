@@ -528,10 +528,8 @@ unwanted space when exporting org-mode to html."
 (use-package gnuplot)
 
 ;; Proof General, for Coq
-(use-package proof-general
-  :custom
-  ;; Ask opam for path to coqtop. Sould work across platform.
-  (coq-prog-name (car (process-lines "opam" "exec" "--switch=coq" "which" "coqtop"))))
+;; Let Proof General detect rocq or coqtop from `exec-path'.
+(use-package proof-general)
 
 ;; company-coq
 (use-package company-coq
