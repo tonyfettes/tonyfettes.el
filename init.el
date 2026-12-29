@@ -49,8 +49,13 @@
 (setq backup-by-copying t)
 
 ;; Don't put #.# auto save files near the sources.
-(setq auto-save-file-name-transforms
-      `((".*" ,(locate-user-emacs-file "auto-saves/") t)))
+;; Alternatively, no-littering can manage Emacs' runtime files.
+(let ((auto-save-dir
+       (file-name-as-directory
+        (locate-user-emacs-file "auto-saves"))))
+  (make-directory auto-save-dir t)
+  (setq auto-save-file-name-transforms
+        `((".*" ,auto-save-dir t))))
 
 ;; Add "lisp" to load-path
 (add-to-list 'load-path (locate-user-emacs-file "lisp"))
