@@ -15,7 +15,7 @@
  '(package-selected-packages
    '(auctex cape cdlatex citar-embark company-coq consult-tramp copilot
             corfu delight diff-hl direnv dirvish dune eldoc-box
-            embark-consult exec-path-from-shell flycheck-eglot forge
+            embark-consult exec-path-from-shell forge
             gnuplot gptel image-roll indent-guide marginalia
             moonbit-ts-mode multi-vterm multiple-cursors nhexl-mode
             ob-sagemath opam-switch-mode orderless org-contrib

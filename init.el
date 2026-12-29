@@ -399,10 +399,7 @@ unwanted space when exporting org-mode to html."
   :after eglot
   :init (global-flycheck-mode)
   :config
-  (setq flycheck-indication-mode 'nil))
-
-(use-package flycheck-eglot
-  :config
+  (setq flycheck-indication-mode 'nil)
   (global-flycheck-eglot-mode 1))
 
 ;; Hook to enable Corfu in minibuffer.
