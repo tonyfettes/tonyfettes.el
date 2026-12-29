@@ -215,7 +215,8 @@ unwanted space when exporting org-mode to html."
 
 (use-package org-contrib)
 
-(use-package ox-S5
+(use-package ox-s5
+  :ensure nil
   :after org-contrib)
 
 (use-package ox-latex

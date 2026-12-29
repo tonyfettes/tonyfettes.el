@@ -19,7 +19,7 @@
             gnuplot gptel image-roll indent-guide marginalia
             moonbit-ts-mode multi-vterm multiple-cursors nhexl-mode
             ob-sagemath opam-switch-mode orderless org-contrib
-            org-present org-roam ox-S5 pdf-tools proof-general pyenv
+            org-present org-roam pdf-tools proof-general pyenv
             reason-mode restart-emacs rust-mode tablist tuareg
             vc-use-package vertico vterm vundo which-key zig-mode))
  '(package-vc-selected-packages
